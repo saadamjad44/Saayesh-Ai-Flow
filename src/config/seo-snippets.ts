@@ -904,6 +904,22 @@ export const PAGE_SNIPPETS: Partial<Record<PageId, PageSnippet>> = {
     intent: "Commercial investigation",
     note: "The head term 'AI detector' is extremely competitive and dominated by tools that overclaim accuracy. Title leads with 'Free' (price filter) and 'Pattern Check' rather than 'detector', which signals the editorial stance: a transparent heuristic, not a verdict. Description names the five-signal breakdown and privacy stance because those are the two real differentiators from ZeroGPT/GPTZero-style classifiers that return a single confidence percentage.",
   },
+  "ai-humanizer": {
+    title: "AI Humanizer: Strip Generic Markers from AI Writing (Free)",
+    brand: "omit",
+    description:
+      "Free in-browser AI humanizer. Swaps ~100 LLM-overused phrases, adds safe contractions, thins transitions, halves em-dashes. Every change shown.",
+    primaryKeyword: "AI humanizer",
+    supportingKeywords: [
+      "AI to human text",
+      "humanize AI writing",
+      "free AI humanizer",
+      "ChatGPT humanizer",
+      "make AI writing sound human",
+    ],
+    intent: "Commercial investigation",
+    note: "Pairs with the AI Detector page: the detector shows which patterns a text has, the humanizer strips them. Title avoids 'bypass detector' phrasing because that framing attracts the fraud use case we deliberately will not serve (see the page's ethics section). Description leads with the concrete transformations (~100 phrases, contractions, transitions, em-dashes) because the honest differentiator is that we show every change rather than returning a rewritten blob.",
+  },
   "ai-tool-finder-quiz": {
     title: "AI Tool Finder Quiz: Which AI Tool Is Right for You?",
     brand: "omit",

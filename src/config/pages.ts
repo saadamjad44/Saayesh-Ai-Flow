@@ -93,7 +93,7 @@ export interface SitePage {
 export const PAGE_COUNTS: Readonly<Record<SitePhase, number>> = {
   1: 17,
   2: 24,
-  3: 44,
+  3: 45,
 };
 
 export const PAGES = [
@@ -484,6 +484,20 @@ export const PAGES = [
     id: "ai-detector",
     title: "AI Detector: Free Pattern Check for AI-Written Text",
     path: "/free-ai-tools/ai-detector/",
+    type: "tool",
+    phase: 3,
+    pillar: "free-ai-tools",
+  },
+
+  // Phase 3 — AI Humanizer: the companion transformer to the Detector. Runs
+  // the Detector's dictionary in reverse: ~100 phrase swaps, safe contraction
+  // injection, transition-opener thinning, em-dash reduction. Page is explicit
+  // that this is an editing aid, not a fraud tool, and lists every change so
+  // nothing is hidden from the reader.
+  {
+    id: "ai-humanizer",
+    title: "AI Humanizer: Strip Generic Markers from AI Writing",
+    path: "/free-ai-tools/ai-humanizer/",
     type: "tool",
     phase: 3,
     pillar: "free-ai-tools",

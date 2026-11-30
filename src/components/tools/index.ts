@@ -13,3 +13,4 @@ export { default as PlusVsApiCalculator } from "./PlusVsApiCalculator.astro";
 export { default as PromptCostCalculator } from "./PromptCostCalculator.astro";
 export { default as AiToolFinderQuiz } from "./AiToolFinderQuiz.astro";
 export { default as AiDetector } from "./AiDetector.astro";
+export { default as AiHumanizer } from "./AiHumanizer.astro";

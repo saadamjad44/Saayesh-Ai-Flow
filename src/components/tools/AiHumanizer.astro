@@ -1,0 +1,234 @@
+---
+/**
+ * AI Humanizer — the interactive part of /free-ai-tools/ai-humanizer/.
+ *
+ * Input textarea, Humanize button, output textarea with Copy, and a visible
+ * list of every change made. Privacy: no fetch, no storage of the text.
+ */
+---
+
+<div id="aih-root" class="not-prose mt-8 mb-4">
+  {/* ---- Input ---- */}
+  <div class="rounded-2xl border border-[#2f2504]/15 bg-white p-4 shadow-sm sm:p-6">
+    <label for="aih-input" class="mb-2 block text-sm font-semibold text-[#2f2504]">
+      Paste the AI-written text you want to strip of generic markers
+    </label>
+    <textarea
+      id="aih-input"
+      rows="8"
+      placeholder="Paste at least a few sentences. The more default-style the text, the more changes you'll see."
+      class="w-full rounded-xl border border-[#2f2504]/15 bg-white px-3.5 py-3 font-sans text-sm leading-relaxed text-[#2f2504] placeholder:text-[#2f2504]/40 focus:border-[#ff7733] focus:outline-none focus:ring-2 focus:ring-[#ff7733]/25"
+    ></textarea>
+
+    <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap gap-2 text-xs">
+        <button type="button" id="aih-sample" class="aih-pill">Try the sample</button>
+        <button type="button" id="aih-clear" class="aih-pill">Clear</button>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="aih-count" class="font-mono text-xs text-[#2f2504]/60">0 words</span>
+        <button
+          type="button"
+          id="aih-run"
+          class="inline-flex items-center gap-2 rounded-xl bg-[#ff7733] px-5 py-2.5 text-sm font-bold text-white shadow-[0_6px_14px_-4px_rgb(255_119_51/0.45)] transition-all duration-180 hover:bg-[#c44e13] hover:shadow-[0_8px_18px_-4px_rgb(255_119_51/0.55)] disabled:cursor-not-allowed disabled:opacity-50"
+          disabled
+        >
+          Humanize
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" class="size-4">
+            <path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  {/* ---- Output ---- */}
+  <div
+    id="aih-results"
+    class="mt-6 grid overflow-hidden opacity-0 transition-[opacity,grid-template-rows] duration-300 ease-out [grid-template-rows:0fr]"
+    aria-live="polite"
+  >
+    <div class="min-h-0 space-y-6">
+      {/* Humanised output */}
+      <div class="rounded-2xl border border-[#2f2504]/15 bg-white p-5 shadow-sm sm:p-7">
+        <div class="mb-3 flex items-center justify-between gap-3">
+          <div>
+            <p class="font-mono text-[0.6875rem] font-semibold tracking-[0.1em] text-[#ff7733] uppercase">Humanised output</p>
+            <p id="aih-edit-count" class="mt-0.5 text-xs text-[#2f2504]/60">0 edits made</p>
+          </div>
+          <button
+            type="button"
+            id="aih-copy"
+            class="inline-flex items-center gap-1.5 rounded-full border border-[#ff7733] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#ff7733] transition-colors hover:bg-[#ff7733] hover:text-white"
+          >
+            <svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor" class="size-3.5">
+              <path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path>
+              <path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path>
+            </svg>
+            <span id="aih-copy-label">Copy</span>
+          </button>
+        </div>
+        <textarea
+          id="aih-output"
+          rows="8"
+          class="w-full rounded-xl border border-[#2f2504]/10 bg-[#fff2ea] px-3.5 py-3 font-sans text-sm leading-relaxed text-[#2f2504] focus:border-[#ff7733] focus:outline-none focus:ring-2 focus:ring-[#ff7733]/25"
+        ></textarea>
+        <p class="mt-3 rounded-xl border border-[#ff7733]/25 bg-white px-3 py-2 text-xs leading-relaxed text-[#2f2504]/85">
+          <strong class="text-[#2f2504]">Edit this output.</strong> Automatic transformations get you most of the way; your own voice in a second pass does the rest.
+        </p>
+      </div>
+
+      {/* Change log */}
+      <div class="rounded-2xl border border-[#2f2504]/15 bg-white p-5 shadow-sm sm:p-7">
+        <p class="mb-3 font-mono text-[0.6875rem] font-semibold tracking-[0.1em] text-[#ff7733] uppercase">What changed</p>
+        <div id="aih-stats" class="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4"></div>
+        <ul id="aih-changes" class="space-y-1.5"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { humanize, SAMPLE_AI_TEXT, type Change } from "./ai-humanizer";
+
+  const root = document.getElementById("aih-root");
+  if (root) {
+    const input = root.querySelector<HTMLTextAreaElement>("#aih-input")!;
+    const output = root.querySelector<HTMLTextAreaElement>("#aih-output")!;
+    const run = root.querySelector<HTMLButtonElement>("#aih-run")!;
+    const clear = root.querySelector<HTMLButtonElement>("#aih-clear")!;
+    const sample = root.querySelector<HTMLButtonElement>("#aih-sample")!;
+    const count = root.querySelector<HTMLElement>("#aih-count")!;
+    const editCount = root.querySelector<HTMLElement>("#aih-edit-count")!;
+    const results = root.querySelector<HTMLElement>("#aih-results")!;
+    const statsEl = root.querySelector<HTMLElement>("#aih-stats")!;
+    const changesEl = root.querySelector<HTMLElement>("#aih-changes")!;
+    const copyBtn = root.querySelector<HTMLButtonElement>("#aih-copy")!;
+    const copyLabel = root.querySelector<HTMLElement>("#aih-copy-label")!;
+
+    const escapeHtml = (s: string) =>
+      s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+
+    const sync = () => {
+      const words = input.value.trim().split(/\s+/).filter(Boolean).length;
+      count.textContent = `${words} word${words === 1 ? "" : "s"}`;
+      run.disabled = words < 20;
+    };
+
+    const CATEGORY_COLOUR: Record<Change["category"], string> = {
+      phrase: "#ff7733",
+      contraction: "#c44e13",
+      transition: "#9a3d0e",
+      typography: "#2f2504",
+    };
+
+    const render = () => {
+      const result = humanize(input.value);
+      output.value = result.output;
+      editCount.textContent = `${result.stats.totalEdits} edit${result.stats.totalEdits === 1 ? "" : "s"} made`;
+
+      statsEl.innerHTML = [
+        { label: "Phrases", value: result.stats.phrases },
+        { label: "Contractions", value: result.stats.contractions },
+        { label: "Transitions", value: result.stats.transitions },
+        { label: "Typography", value: result.stats.typography },
+      ]
+        .map(
+          (s) => `
+            <div class="rounded-lg border border-[#2f2504]/10 bg-white px-3 py-2 text-center">
+              <div class="font-display text-xl font-bold tabular-nums text-[#ff7733]">${s.value}</div>
+              <div class="mt-0.5 font-mono text-[0.625rem] tracking-[0.08em] text-[#2f2504]/60 uppercase">${s.label}</div>
+            </div>`,
+        )
+        .join("");
+
+      if (result.changes.length === 0) {
+        changesEl.innerHTML = `<li class="text-xs text-[#2f2504]/60">No changes needed — this text already reads naturally.</li>`;
+      } else {
+        changesEl.innerHTML = result.changes
+          .sort((a, b) => b.count - a.count)
+          .map((c: Change) => {
+            const colour = CATEGORY_COLOUR[c.category];
+            const times = c.count > 1 ? ` <span class="text-[#2f2504]/55">×${c.count}</span>` : "";
+            return `
+              <li class="flex items-baseline gap-2 text-xs leading-relaxed">
+                <span class="font-mono text-[0.625rem] font-semibold tracking-[0.08em] uppercase" style="color:${colour}">${escapeHtml(c.category)}</span>
+                <span class="min-w-0 flex-1 text-[#2f2504]/85">
+                  <code class="rounded bg-[#2f2504]/5 px-1.5 py-0.5 text-[#2f2504]">${escapeHtml(c.from)}</code>
+                  <span class="mx-1 text-[#ff7733]">→</span>
+                  <code class="rounded bg-[#fff2ea] px-1.5 py-0.5 text-[#c44e13]">${escapeHtml(c.to)}</code>${times}
+                </span>
+              </li>`;
+          })
+          .join("");
+      }
+
+      results.style.gridTemplateRows = "1fr";
+      results.style.opacity = "1";
+    };
+
+    input.addEventListener("input", sync);
+    run.addEventListener("click", render);
+    clear.addEventListener("click", () => {
+      input.value = "";
+      output.value = "";
+      results.style.gridTemplateRows = "0fr";
+      results.style.opacity = "0";
+      sync();
+      input.focus();
+    });
+    sample.addEventListener("click", () => {
+      input.value = SAMPLE_AI_TEXT;
+      sync();
+      input.focus();
+    });
+    copyBtn.addEventListener("click", async () => {
+      if (!output.value) return;
+      try {
+        await navigator.clipboard.writeText(output.value);
+        copyLabel.textContent = "Copied!";
+        setTimeout(() => {
+          copyLabel.textContent = "Copy";
+        }, 1500);
+      } catch {
+        output.select();
+        copyLabel.textContent = "Select then ⌘C";
+        setTimeout(() => {
+          copyLabel.textContent = "Copy";
+        }, 1800);
+      }
+    });
+
+    sync();
+  }
+</script>
+
+<style>
+  .aih-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3125rem 0.75rem;
+    border-radius: 9999px;
+    border: 1px solid rgb(47 37 4 / 0.15);
+    background: #ffffff;
+    color: #2f2504;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .aih-pill:hover {
+    border-color: #ff7733;
+    background: #fff2ea;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #aih-results {
+      transition: none !important;
+    }
+    .aih-pill {
+      transition: none;
+    }
+  }
+</style>

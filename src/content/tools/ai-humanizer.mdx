@@ -1,0 +1,62 @@
+---
+pageId: ai-humanizer
+title: "AI Humanizer: Strip Generic Markers from AI Writing"
+heading: Make AI Writing Sound Less Generic
+description: Free in-browser humanizer that swaps the ~100 phrases LLMs overuse, trims formal transitions and em-dashes, and lists every change. No sign-up, no upload.
+publishedDate: 2026-11-30
+updatedDate: 2026-11-30
+testingStatus: research-based
+hasAffiliateLinks: false
+faq:
+  - question: Is this tool meant to help me pass AI work off as my own?
+    answer: No. It cannot fool a careful human reader, it will not help you cheat on an assignment, and it will not pass an interview-style conversation check. What it does is strip the most generic markers from a rough AI draft so your own editing pass can start from something that sounds less like default LLM output. If you are a student, treat this as an editing aid for work you can defend; if you cannot defend it, do not submit it.
+  - question: Will the output bypass AI detectors?
+    answer: Sometimes, briefly, and we deliberately did not optimise for this. The point of the tool is to remove the phrases and habits that make LLM output read as generic, not to game a classifier. A tool whose job is to evade detection is a tool for fraud, and we have no interest in building one. If your AI draft still reads as AI after a humanize pass, the honest answer is to rewrite it rather than run it through more filters.
+  - question: What does the humanizer actually change?
+    answer: Four kinds of thing. First, ~100 phrases get swapped for plainer alternatives (delve into → look at, cutting-edge → new, it's important to note → removed). Second, safe contractions get added (do not → don't, cannot → can't). Third, redundant transition openers are thinned — if Furthermore and Moreover open back-to-back sentences, one is removed. Fourth, em-dash density is halved by turning every second em-dash into a comma. Every change is listed in the result panel.
+  - question: Is my text uploaded or stored anywhere?
+    answer: No. The entire transformation runs in your browser's JavaScript engine. Nothing is sent to our servers, nothing is saved in localStorage, and nothing is logged. Close the tab and the text is gone.
+  - question: Will this make my writing better?
+    answer: Only if the writing had generic AI markers in the first place. It will not add insight, fix a weak argument, or give you a voice you do not already have. Think of it as a first editing pass that removes noise — the second pass, where you add your own point of view and real examples, is the one that does the actual work.
+  - question: Can I edit the output?
+    answer: Yes, and you should. The output box is a standard editable textarea. The best use of this tool is: run the auto-swap, then rewrite the three or four sentences that still sound robotic, then copy the result. That combination usually produces something you would be happy to put your name to.
+---
+
+import { AiHumanizer } from "@/components/tools";
+
+Paste a rough AI draft and this tool strips the phrases, habits and punctuation that make LLM output read as generic. It is a deterministic text transformer — the whole thing runs in your browser and nothing you paste leaves your device.
+
+<AiHumanizer />
+
+## What the four transformations do
+
+- **Phrase swaps (~100 entries).** The dictionary maps LLM-defaults to plainer alternatives: _delve into_ → _look at_, _cutting-edge_ → _new_, _in today's rapidly evolving landscape_ → _today's_, _unlock the potential of_ → _get the most out of_. Empty replacements (e.g. _it is important to note that_ → nothing) are cleaned up so no orphaned commas or double spaces are left behind.
+- **Safe contractions.** _Do not_ → _don't_, _cannot_ → _can't_, _is not_ → _isn't_, and so on — only the contractions that read naturally in any context. Ambiguous ones (_it is_, _that is_) are left alone because they often sound worse contracted.
+- **Transition thinning.** Sentences that open with _However,_, _Furthermore,_, _Moreover,_, _Additionally,_ and so on in dense sequence are a hallmark of default LLM output. The humanizer keeps the first in a run and strips the second, so you get rhythm variation without losing the connective tissue the writer actually needs.
+- **Em-dash reduction.** LLM output leans on em-dashes to join clauses. The humanizer turns every second em-dash into a comma, which halves the density without erasing the dash entirely.
+
+Every change is shown by category in the result panel. If you disagree with a swap, edit the output directly — it is a plain textarea.
+
+## When this tool is useful
+
+- **Editing an AI draft you will finish by hand.** Fastest path from a stiff first draft to something you can sharpen.
+- **Finding your tells.** If the humanizer finds twenty phrases to swap in your own writing, your writing has habits a reader will notice.
+- **Shortening copy.** Deletions outnumber additions, so a humanize pass usually makes text shorter — a side benefit that matters for emails, landing pages and ad copy.
+
+## When it is not useful
+
+- **To pass AI writing off as human writing.** This is fraud; the tool is not built to serve it.
+- **To improve a weak argument.** Humanized nonsense is still nonsense.
+- **On text in other languages.** The dictionary and contractions are English-only.
+- **On short snippets.** Under about twenty words the signals the tool targets barely apply.
+
+## The honest ethics
+
+AI humanizers sit on a line. On one side is self-editing — using AI to draft, then cleaning up what AI drafts always sound like. On the other side is submitting AI work as original work and lying about it. The tool cannot tell which side a visitor is on, and we will not pretend it can. What we can do is build it in the direction of the first use case: show every change, make the output editable, cap the sophistication of what it will do without a human pass, and say the quiet part loud. If you were going to use a humanizer to cheat, better detection, tougher assignments and harder interview questions are already catching up to you — the risk-reward is getting worse, not better.
+
+## Related tools and reading
+
+- [AI Detector](/free-ai-tools/ai-detector/) — the companion tool: paste text, see which patterns the humanizer would target.
+- [Make AI writing sound human](/ai-writing-tools/make-ai-writing-sound-human/) — the deeper editing habits no auto-swap can give you.
+- [Best AI writing tools](/ai-writing-tools/best-ai-writing-tools/) — if your drafts keep coming back stiff, your tool choice matters.
+- [How to write effective AI prompts](/getting-started/how-to-write-effective-ai-prompts/) — prompts that ask for voice up front save a humanize pass later.

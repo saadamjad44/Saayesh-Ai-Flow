@@ -103,6 +103,16 @@ export async function getStaticPaths() {
       "best-ai-writing-tools",
       "how-much-does-ai-cost-small-business",
     ],
+    /**
+     * The AI Humanizer's shortlist mirrors the detector's — the two tools
+     * share an audience — plus the prompts guide, because the best
+     * humanisation happens upstream in the prompt rather than downstream.
+     */
+    "ai-humanizer": [
+      "make-ai-writing-sound-human",
+      "best-ai-writing-tools",
+      "how-to-write-effective-ai-prompts",
+    ],
   };
 
   const [pillars, articles, tools] = await Promise.all([
