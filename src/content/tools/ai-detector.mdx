@@ -10,8 +10,12 @@ hasAffiliateLinks: false
 faq:
   - question: Can this tool prove whether text was written by AI?
     answer: No. No AI detector — ours or anyone else's — can prove authorship. Research from OpenAI, Stanford, Maryland and others has repeatedly shown that AI-detection accuracy sits well below what you would need to accuse anyone. Our tool is explicit about this. It measures surface patterns that often appear in default LLM output and reports what it found, so you can judge the text yourself.
+  - question: I pasted AI-written text and it scored low. Why?
+    answer: Likely one of three reasons. First, you pasted output from a humanised prompt or a model like GPT-4 that has moved past the obvious default style — the dictionary and sentence shapes we flag are the ones LLMs reach for without instruction. Second, you edited the text, which removes most markers in minutes. Third, the sample is too short — under 80 words our signals do not have enough to measure. This is a genuine limit of heuristic detection, not a bug. Every detector (ours, ZeroGPT, GPTZero, Turnitin) misses polished or humanised AI output; ours is just honest that it does.
+  - question: I pasted my own writing and it scored high. Why?
+    answer: Your writing has habits a detector reads as AI patterns. Common causes are academic or corporate writing conventions (connector-heavy openings, formal vocabulary, few contractions), rule-of-three constructions, or em-dash and semicolon use. These are real patterns in your text — the detector is not wrong about seeing them, it is wrong to call them "AI". That is exactly why nobody should be judged on a detector score.
   - question: How is this different from ZeroGPT, GPTZero, or Turnitin's AI check?
-    answer: Those tools wrap proprietary classifiers and return a confidence percentage without showing their work. Ours runs five transparent signals in your browser — sentence-length uniformity, LLM-overused phrases, transitional-word density, vocabulary variety, and contractions — and shows which specific markers triggered each score. You can see the logic, and you can verify or disagree with every signal.
+    answer: Those tools wrap proprietary classifiers and return a confidence percentage without showing their work. Ours runs six transparent signals in your browser — sentence-length uniformity, a 150-phrase LLM dictionary, transitional openers, AI sentence constructions, typography markers, and contractions — and shows which specific markers triggered each score. You can see the logic, and you can verify or disagree with every signal. We also make our own limits loud, which the paid tools do not.
   - question: What text does it work on?
     answer: English prose of at least 40 words. Very short samples (under 80 words) produce unreliable scores because the signals need enough sentences to compute meaningful variance. Tables, code, bullet lists and translated text are all weak inputs for any heuristic detector, including this one.
   - question: Is my text uploaded or stored anywhere?
@@ -28,14 +32,15 @@ Paste any English text below and this tool will flag patterns that commonly appe
 
 <AiDetector />
 
-## What the five signals measure
+## What the six signals measure
 
-The score is the sum of five transparent checks. Each one measures something real about the text and contributes a capped number of points.
+The score is the sum of six transparent checks. Each one measures something real about the text and contributes a capped number of points.
 
-- **Sentence-length variety (25 pts).** Human writing bounces between short and long sentences. Default LLM output is more uniform. We compute the coefficient of variation across sentence lengths — a lower value means more AI-like rhythm.
-- **LLM-overused phrases (30 pts).** A dictionary of ~40 phrases that appear far more often in LLM output than in human writing: _delve into_, _navigate the complexities_, _it's important to note_, _ever-evolving landscape_, and so on. The tool counts how many appear and shows them.
-- **Transitional-word density (20 pts).** Sentences that open with _However,_, _Additionally,_, _Furthermore,_, _Moreover,_ — in that order, one after another — are a common LLM habit. We count the ratio of transition-opened sentences.
-- **Vocabulary variety (15 pts).** The type-token ratio: unique words divided by total words. LLM prose often sits in a middle band; both repetitive and highly varied text score lower on the AI-pattern axis.
+- **Sentence-length variety (15 pts).** Human writing bounces between short and long sentences. Default LLM output is more uniform. We compute the coefficient of variation across sentence lengths — a lower value means more AI-like rhythm.
+- **LLM-overused phrases (25 pts).** A dictionary of ~150 phrases that appear far more often in default LLM output than in human writing: _delve into_, _navigate the complexities_, _it's important to note_, _ever-evolving landscape_, _at the intersection of_, _harness the power_, and many more. The tool counts how many appear and shows every match.
+- **Transitional openers (15 pts).** Sentences that open with _However,_, _Additionally,_, _Furthermore,_, _Moreover,_ — in that order, one after another — are a common LLM habit. We count the ratio of transition-opened sentences.
+- **AI sentence constructions (20 pts).** Recognisable shapes LLMs default to: _"Not just X, but Y"_, _"It's not about X, it's about Y"_, _"Whether you're X or Y"_, _"Picture this:"_, rule-of-three lists used three or more times in a short passage, and others. The tool shows each pattern it found.
+- **Typography markers (15 pts).** Punctuation habits that cluster in LLM prose — em-dash density, liberal semicolons, colon-led explanations. Each has a threshold per 500 words.
 - **Contractions and informal voice (10 pts).** Default LLM output avoids contractions (_don't_, _can't_, _it's_). Casual human writing uses them liberally. Fewer contractions per 100 words is a mild formality signal.
 
 Every score is shown with the specific matches that produced it, so you can agree or disagree with any individual signal.
