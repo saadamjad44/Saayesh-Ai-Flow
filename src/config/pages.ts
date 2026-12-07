@@ -93,7 +93,7 @@ export interface SitePage {
 export const PAGE_COUNTS: Readonly<Record<SitePhase, number>> = {
   1: 17,
   2: 24,
-  3: 45,
+  3: 46,
 };
 
 export const PAGES = [
@@ -538,6 +538,23 @@ export const PAGES = [
     path: "/ai-agents/",
     type: "pillar",
     phase: 3,
+  },
+  // The informational entry point to the cluster, approved 2026-12-07 on GSC
+  // evidence - the exact phrase "ai agents for small business" surfaced the
+  // site 423 times in the preceding 90 days at position 70, and the existing
+  // best-ai-agents page captures the commercial variant but is the wrong fit
+  // for the earlier, decide-whether-this-is-right-at-all intent behind the
+  // head term. Scoped deliberately away from the best- page: no ranking, no
+  // shortlisting framework, no pricing deep-dive, no product names beyond
+  // naming existing categories. The two pages link to each other and to the
+  // hub so Google can pick the one that matches each query's intent.
+  {
+    id: "ai-agents-for-small-business",
+    title: "AI Agents for Small Business: What They Do, Where They Fit",
+    path: "/ai-agents/ai-agents-for-small-business/",
+    type: "article",
+    phase: 3,
+    pillar: "ai-agents",
   },
   // The commercial end of the cluster: a reader who has accepted the idea and
   // now has to choose. Written as selection criteria plus categories rather

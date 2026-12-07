@@ -986,6 +986,21 @@ export const PAGE_SNIPPETS: Partial<Record<PageId, PageSnippet>> = {
     intent: "Informational",
     note: 'The hub <h1> stays "AI Agents" — 9 characters, and nothing a searcher can act on. The head term is extremely broad and much of it is developer intent (frameworks, SDKs, building one); "When to Use One" points the title at the operator rather than the builder, which is who the page is written for. "what are AI agents" is kept as a supporting keyword rather than given its own page on purpose: the hub answers it in its first section, and a separate definition page would compete with the hub for the same query.',
   },
+  "ai-agents-for-small-business": {
+    title: "AI Agents for Small Business: What They Do (2026 Guide)",
+    brand: "omit",
+    description:
+      "A plain take on what an AI agent is, the jobs small businesses are handing one in 2026, what it costs, and where the honest answer is still a person.",
+    primaryKeyword: "AI agents for small business",
+    supportingKeywords: [
+      "AI agent for small business",
+      "AI agents for small businesses",
+      "what are AI agents for small business",
+      "how do AI agents help small business",
+    ],
+    intent: "Info / Commercial",
+    note: 'Companion to best-ai-agents-for-small-business, scoped to the earlier informational slice of the head term. The best- page owns the commercial "which product to buy" intent and its snippet sells the framework-over-ranking stance; this page owns the "what is this and do I even need one" intent for searchers who are not yet shopping. Supporting keywords are the plural/singular and interrogative variants, which the best- page does not target. No pricing figures, no rankings, no product-category table in the snippet — those live on the best- page, and separating them lets Google pick the one that matches each query.',
+  },
   "best-ai-agents-for-small-business": {
     title: "Best AI Agents for Small Business in 2026: How to Choose",
     brand: "omit",
