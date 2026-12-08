@@ -1,0 +1,258 @@
+---
+pageId: make-writing-sound-professional
+title: "Make This Sound Professional: Prompts That Actually Work"
+heading: "Make This Sound Professional: AI Prompts, Edits and When Not to Bother"
+description: "Prompts that make writing sound professional without the corporate slop, with before-and-after examples and the moments to skip this step entirely."
+publishedDate: 2026-12-08
+updatedDate: 2026-12-08
+testingStatus: research-based
+hasAffiliateLinks: false
+faq:
+  - question: Why does "make this sound more professional" give me bad output?
+    answer: Because it is the vaguest instruction you can hand a model, and the model answers it with its own idea of professional - which is averaged business English with more hedging, longer sentences, and heavier vocabulary. That is corporate, not professional. The two drift apart quickly. A reply to your boss can be professional and three lines long. A proposal can be professional and written in plain words. "More professional" asks for more of a surface marker; what you probably want is the right register for a specific reader. Naming that reader in the prompt changes the output immediately.
+  - question: What is the fastest prompt that actually works?
+    answer: Paste your draft, name the exact reader and the exact decision you want from them, then ask for a version that drops filler and keeps it under a word count you set. "Rewrite this as an email to my client's finance director asking them to approve the Q1 invoice schedule. Under 80 words. No filler. Keep my meaning exactly." That prompt gives the model a reader, an outcome and a length - three constraints that pin the output down. "Make it sound more professional" gives it none.
+  - question: Does "professional" mean the same thing in every context?
+    answer: No, and treating it as if it does is why so many "professionalised" messages read worse than the original. A Slack message to a teammate, a cold-outreach email to a stranger, a legal clause and a LinkedIn post all have different professional registers. The warm-up on a cold email that reads as professional in sales would read as flattering and fake in a reply to your lawyer. Before you prompt, say out loud who the reader is and what they are supposed to do after reading - the register follows that pair.
+  - question: Can you professionalise a message and keep your voice?
+    answer: Yes, and it is the difference between a message that sounds like you at work and a message that sounds like a corporate template someone sent in your name. The two prompts that keep your voice are "match this voice" with a paste of two short paragraphs of your own writing, and "never use these words" with a specific list of three to five business cliches you dislike. Both work by telling the model what to copy and what to avoid - more reliable than any adjective describing a tone.
+  - question: When should I not professionalise a message at all?
+    answer: A short thank-you, a condolence, a genuine apology, an internal chat message to a teammate you speak to every day, and most follow-ups after a face-to-face meeting. Professionalising any of these makes the message feel transactional at the exact moments warmth is the point. The reliable test is to ask whether the reader will experience the message as formal or as distant - the second is what over-professionalising produces and the one the original draft usually avoided.
+  - question: Is there a prompt to make writing sound more concise?
+    answer: Yes, and it is more useful than the "professional" prompts for most everyday work. The one-line version: "Rewrite this in half the words without changing the meaning or dropping the specific numbers, names or dates. No filler or hedging." The length cut forces real editing rather than vocabulary swaps, and tight writing reads as more professional than long writing almost regardless of topic. Our guide on [making AI writing sound human](/ai-writing-tools/make-ai-writing-sound-human/) covers the longer version, including what filler to strip and what to keep.
+  - question: Will these prompts work in ChatGPT, Claude and Gemini?
+    answer: Yes, and the differences between them are smaller than the differences between a well-constructed prompt and a vague one. The prompts on this page are written to work in any general-purpose chat tool from 2026 - ChatGPT, Claude, Gemini, Copilot, open models through LM Studio - because they rely on the features every model handles well: a specified reader, a clear outcome, a word cap, and a voice sample or banned-word list. Model-specific flourishes exist but matter far less than those four.
+---
+
+import { Callout, KeyTakeaways, VerdictBox } from "@/components/content";
+
+Typing "make this sound more professional" into ChatGPT is the single most common writing request people send a model in 2026, and the output is almost always worse than the draft they pasted in. Longer sentences, heavier vocabulary, polite hedging stacked on polite hedging - the model gives you its average of professional English, which reads as corporate, not professional.
+
+This page is the fix. What those two words actually mean in context, the four moves that reliably clean up a draft, and fifteen copy-pasteable prompts organised by the reader you are writing to. All of them are built on the same idea: you are not asking for *more* of anything, you are asking for *less of the wrong things* and *the right register for one specific person*.
+
+<KeyTakeaways>
+
+- **"More professional" is not an instruction - it is a wish.** Name the reader and the decision you want from them instead; the register follows.
+- **Cut, do not add.** Most unprofessional-feeling drafts have too many words, not the wrong ones. A 50 percent length cut does more work than any vocabulary swap.
+- **Say what to avoid.** Three or four banned cliches ("leverage", "robust", "circle back", "at your earliest convenience") do more than any positive tone instruction.
+- **Match a voice, do not describe one.** Paste two short paragraphs of your own writing and tell the model to match that; it beats every adjective you could give it.
+- **Some messages should not be professionalised at all.** Thank-yous, apologies and messages to people you speak to daily read worse when they are polished - the original draft was doing the work.
+
+</KeyTakeaways>
+
+<VerdictBox
+  heading="The short answer"
+  bestFor="Client emails, proposals, cold outreach, LinkedIn posts, anywhere a stranger will read you and judge quickly"
+  notFor="Thank-yous, condolences, apologies, internal chat with teammates, or any message where warmth is the actual job"
+>
+  Replace "make this sound more professional" with four pieces of information: the reader, the
+  outcome you want, a word cap, and a short list of words you never want to see. That turns a
+  vague wish into a prompt the model can actually execute, and it produces drafts you only have to
+  edit lightly rather than rewrite from scratch.
+</VerdictBox>
+
+<Callout tone="note" heading="What this page is based on">
+  Research into current AI writing-assistant behaviour across ChatGPT, Claude and Gemini in late
+  2026, patterns from the prompts small-business owners most commonly use for workplace writing,
+  and public writing from working editors on what actually makes professional prose land. No
+  model-specific testing claims - every prompt here is written to work in any general-purpose
+  chat tool, and we flag where output varies in practice. Our [editorial process](/about/)
+  explains how we label research versus testing.
+</Callout>
+
+## Why "make this sound more professional" fails
+
+The model does what you asked. It adds length, replaces short words with long ones, inserts polite throat-clearing at the start and at the end, and hedges every claim. That is the average of business English, and it is also the exact shape of AI-generated text that people now spot at a glance.
+
+What you probably meant is something different: *write this so a specific person takes a specific action, in words that do not waste their time*. That is a prompt a model can execute well. The surface markers of "professional" - the vocabulary, the hedging, the structure - sit inside that frame, and they follow the reader rather than drive the output.
+
+So the first fix is at the prompt level. Before pasting your draft, write one sentence that answers: who is reading this, and what do I want them to do after they read it? Everything downstream improves immediately.
+
+## The four moves that reliably clean up a draft
+
+Only four, and they stack. Start with the first and apply the next only if the message is going to a stranger or a decision-maker you do not see often.
+
+### 1. Cut the length by 40 to 60 percent
+
+More unprofessional writing is unprofessional because it is too long than because the words were wrong. Length makes a reader skim, skimming makes them miss the point, and missing the point makes them reply vaguely or not at all. The rewrite that reads as most professional is usually the shortest one that still contains the specifics - names, numbers, dates, the ask.
+
+A one-line prompt that does this:
+
+> Rewrite this in half the words. Keep every specific number, name and date. Drop filler, hedging and anything that does not help the reader make a decision.
+
+### 2. Remove the obvious cliches
+
+Three or four banned phrases do more than any adjective about tone. The list below is what currently signals AI-generated or corporate-generic writing most reliably in 2026; add your own personal dislikes to it:
+
+- "circle back", "touch base", "deep dive", "move the needle"
+- "at your earliest convenience", "please find attached", "I hope this email finds you well"
+- "leverage", "utilise", "synergy", "robust", "seamless"
+- "it is worth noting", "in today's fast-paced", "plays a crucial role"
+
+Paste your draft and add:
+
+> Rewrite this without using any of the following words or phrases: [paste list]. Find a shorter plain-English version for each.
+
+### 3. Name the reader and the ask
+
+The one that changes outputs the most. Before you prompt, write a one-liner at the top that says who the message is for and what you want them to do. The model will shape the register and the structure around that pair.
+
+> This email is going to Priya, the client's finance director. I want her to approve the Q1 invoice schedule by end of this week. Rewrite the message below for that reader and that outcome.
+
+### 4. Match a voice sample
+
+For messages going to someone you send a lot of email to, or for anything carrying your name in public (LinkedIn, a blog, a proposal that is also a reading sample of you), paste two or three paragraphs of your own real writing and tell the model to match it. Voice samples beat voice instructions because tone adjectives collapse to the model's average, and a sample does not.
+
+> Here are three paragraphs of my own writing: [paste]. Rewrite the message below so it sounds like the same writer. Keep my meaning exactly.
+
+## Fifteen prompts, by who you are writing to
+
+Copy-paste these directly. The square brackets mark the pieces you have to fill in.
+
+### Casual message to a business email
+
+> Rewrite this message as a short professional email to [name], [their role]. Keep it under [80 / 120] words. No "I hope this email finds you well" opening. End with one clear ask.
+
+### First draft to polished proposal
+
+> Rewrite this proposal section for [reader], who will read it in a hurry. One short paragraph for the summary, bullet points for the specifics, numbers kept exact. No hedging, no filler.
+
+### Rambling note to tight executive summary
+
+> Turn this into an executive summary for [reader], who has 90 seconds. Lead with the decision they need to make. Three bullets of supporting detail at most. Drop background they already know.
+
+### Internal apology to diplomatic external version
+
+> Rewrite this apology for a client-facing version going to [reader]. Keep the ownership and the specifics of what went wrong. Drop any language that reads as making excuses. End with the one thing we are doing to fix it.
+
+### Complaint or pushback
+
+> Rewrite this message as a firm but professional pushback for [reader]. Keep the facts and the ask. Remove heated language and sarcasm. Make it sound like someone who expects to be taken seriously, not someone who is angry.
+
+### Colleague-to-client translation
+
+> This message is written for a teammate. Rewrite it for [client's name], who does not know our internal terms. Replace [list of internal acronyms or shorthand] with plain language. Keep the same level of detail.
+
+### Cold outreach that is not sales-y
+
+> Write a short cold email from me to [name, role, company]. One sentence of context on why I am reaching out, one sentence of specific relevance to them, one clear ask. Under 90 words. No flattery. No phrases from sales templates.
+
+### LinkedIn post, professional but not corporate
+
+> Rewrite this as a LinkedIn post. First-person, conversational, no emoji, no hashtags. Lead with a concrete observation or number rather than a question. Three short paragraphs maximum. End without "Thoughts?" or "What do you think?"
+
+### Slack to email translation
+
+> Rewrite this Slack message as a short email to [name]. Add any context they do not have from being in our channel. Keep the same meaning, but drop the casual timing cues like "just saw this" or "quick one".
+
+### Technical answer for a non-technical reader
+
+> Rewrite this answer for [reader, role], who is not technical. Replace jargon with plain language, keep the practical conclusion exact, and add one sentence saying what they should do with the information.
+
+### Longer draft, for clarity not length
+
+> Rewrite this so a careful reader understands it on the first pass. Cut filler but do not lose any specifics. Use shorter sentences where a long one is doing two jobs. Keep roughly the same length.
+
+### Writing for people who speak English as a second language
+
+> Rewrite this for a reader whose first language is not English. Use plain words where possible. Short sentences. Avoid idioms and metaphors. Keep the professional register and the exact meaning.
+
+### Follow-up that is not nagging
+
+> Rewrite this follow-up as a short, professional nudge for [reader]. Acknowledge they are busy without apologising for writing. Repeat the specific ask in one sentence. Under 60 words.
+
+### Saying no to a request
+
+> Rewrite this as a professional decline to [reader]. Keep the no clear and early. One short reason, no over-explanation. Offer one practical alternative if one exists. End warmly.
+
+### Anything, in your own voice
+
+> Here are three paragraphs of my own real writing: [paste]. Rewrite the draft below so it sounds like the same writer, going to [reader], asking for [outcome]. Keep my meaning exactly. Under [word count] words.
+
+## Before and after, on real-shaped drafts
+
+Six short cases. The before column is what someone typed; the after column is what a well-prompted rewrite returns. Both the length cut and the register shift are typical.
+
+**Before — casual request to a client:**
+
+> Hi, I hope this email finds you well. I wanted to touch base on the invoice we sent last month - I know you've been super busy so no worries if it slipped, but just wanted to flag it in case. Would really appreciate if you could take a look when you have a sec. Thanks so much!!
+
+**After — short, polite, one ask:**
+
+> Hi Priya, following up on October's invoice (attached). Could you confirm by Friday whether finance has it queued for payment this cycle? Happy to resend if easier.
+
+---
+
+**Before — rambling internal update:**
+
+> So basically I think we're in a position where we should probably look at the Q1 plan again, there's a few things that have changed and I feel like we need to kind of regroup on the priorities before we commit to anything. I was thinking maybe we could get together next week to discuss?
+
+**After — one line, one ask, one proposal:**
+
+> Three things have changed since we set the Q1 plan, and I think we should regroup on priorities before committing budget. Can I book 30 minutes with you Thursday or Friday?
+
+---
+
+**Before — overly warm cold email:**
+
+> Dear Mr. Khan, I hope this message finds you well. My name is [name] and I came across your profile and was really impressed by the work you're doing at [company]. I would love to explore how we could potentially collaborate and leverage our synergies to drive mutual value.
+
+**After — short, specific, no synergy:**
+
+> Hi Mr. Khan, I saw [company] shipped the Urdu-first support flow last month. We built a similar thing for a 40-person retailer here in Lahore and learned two things worth 15 minutes of your time. Worth a call next week?
+
+---
+
+**Before — apology that over-explains:**
+
+> I'm so sorry about the delay with the report. Things have been absolutely crazy here, we had two people out sick and a server issue on top of that, so unfortunately it just didn't get to the top of the pile in time. Really apologise for the inconvenience.
+
+**After — ownership, the fix, and done:**
+
+> The report is 48 hours late - my fault. You will have it in your inbox by end of Tuesday. If you need any part of it sooner, say which and I will send that section first.
+
+---
+
+**Before — Slack-style message sent as email:**
+
+> hey quick one - do we still want to do the logo thing for the november campaign? saw emma's message but wasn't sure if it was decided
+
+**After — email a stranger could reply to:**
+
+> Checking before I brief the designer: are we moving ahead with the updated logo for the November campaign? I saw the thread but did not see a decision.
+
+---
+
+**Before — polite but weak decline:**
+
+> Thank you so much for thinking of me for this opportunity, it really means a lot. Unfortunately, due to a number of commitments I already have on my plate at the moment, I don't think I'll be able to take this on right now, but please do keep me in mind for the future!
+
+**After — clear no, warm close:**
+
+> Thanks for thinking of me. I cannot take on new work until February - my schedule is full through January. Happy to revisit in the new year, and if the deadline is tight, I would recommend [name] for this kind of brief.
+
+## The over-professionalising trap
+
+The thing to watch for is the point at which professionalising a message starts making it sound AI-generated. The signs are predictable: words of three or more syllables where shorter ones existed; "reach out" in place of "ask"; opening with "I hope this email finds you well"; closing with "please do not hesitate to reach out"; and every paragraph starting with a topic sentence followed by three supporting ones.
+
+A good test is to read the rewrite out loud. If it sounds like someone trying to sound professional, it is. If it sounds like a person with their job on and their voice intact, it is working. The direction to push is toward the second, which is almost always shorter and almost always made of plainer words than the first.
+
+If the output has started drifting toward the generic, the fastest fix is to add a banned-words list and ask for a shorter version again. The second pass is usually better than the first, because the model now has both the original draft and the failed rewrite to learn from.
+
+## When not to professionalise at all
+
+Three kinds of message where the original draft was doing the work:
+
+**Warm thank-yous.** A thank-you that sounds polished reads as transactional. Leave the exclamation marks and the specific thing you are thanking them for; cut nothing.
+
+**Real apologies.** The ones where you are genuinely at fault. Over-polishing them removes the ownership that makes an apology land. Short, specific, no hedging, no explanation of why it was not really your fault.
+
+**Internal chat.** Slack, Teams, WhatsApp, the daily channels. A message that sounds like a client email in a chat window is worse than the one you typed first. The register there is informal on purpose; respect it.
+
+## The honest summary
+
+Most of what passes for "make this sound more professional" is actually "make this shorter, cut the filler, and name the reader". When you do those three things in the prompt, the model does all of them in the output. When you ask for professionalism directly, you get an averaged corporate tone that reads as AI almost by default.
+
+The compound trick is cheaper than any tool: name the reader, name the outcome, name three words you never want to see, paste two paragraphs of your own writing as a voice sample, and cap the word count. Five constraints, one minute to write, drafts that come out close to shippable.
+
+Where to go next on this site: [how to make AI writing sound more human](/ai-writing-tools/make-ai-writing-sound-human/) covers the longer version of the voice-sample technique, including the specific words that give AI output away. Our free [AI Humanizer](/free-ai-tools/ai-humanizer/) strips the common AI filler from a draft in one click, and the [AI Detector](/free-ai-tools/ai-detector/) shows you which patterns are flagging in your text in the first place. For better prompts in general, [how to write effective AI prompts](/getting-started/how-to-write-effective-ai-prompts/) covers the structural moves that apply beyond writing tasks.

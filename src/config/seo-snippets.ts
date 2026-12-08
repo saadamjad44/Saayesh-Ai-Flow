@@ -1404,6 +1404,23 @@ export const PAGE_SNIPPETS: Partial<Record<PageId, PageSnippet>> = {
     intent: "Informational",
     note: "The head term is high-volume and held by vendor content from AI humanizer products, none of which teach the editing discipline that actually works. The title is the verbatim head term - no room for a modifier. Supporting keywords include the ChatGPT-specific variant, which autocompletes for a large share of this traffic and lands the same page.",
   },
+  "make-writing-sound-professional": {
+    title: "Make This Sound Professional: AI Prompts That Work (2026)",
+    brand: "omit",
+    description:
+      "AI prompts that make a message sound professional without the corporate slop, with 15 copy-paste prompts, before-and-after examples, and when to skip this.",
+    primaryKeyword: "make this sound professional",
+    supportingKeywords: [
+      "make this sound more professional",
+      "make it sound more professional",
+      "make this sound better",
+      "make sound more professional",
+      "how to make writing sound professional",
+      "prompt to make writing professional",
+    ],
+    intent: "Informational",
+    note: "Inverse-direction companion to make-ai-writing-sound-human. The humanizer page targets searchers who already got AI output and want it less generic; this page targets searchers who have their own draft and want it more professional - a surprisingly different intent that the SERP today splits between prompt-pack sellers and generic listicles. The title keeps the verbatim head-phrase plus a differentiator (\"that work\") so the snippet reads as a direct answer rather than another listicle. No pricing or tool-selling angle - the content is prompts and examples, so the result-page copy is prompts and examples.",
+  },
   "best-free-ai-agents-for-small-business": {
     title: "Best Free AI Agents for Small Business (What Free Means)",
     brand: "omit",

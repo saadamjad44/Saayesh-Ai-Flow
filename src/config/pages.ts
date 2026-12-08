@@ -93,7 +93,7 @@ export interface SitePage {
 export const PAGE_COUNTS: Readonly<Record<SitePhase, number>> = {
   1: 17,
   2: 24,
-  3: 46,
+  3: 47,
 };
 
 export const PAGES = [
@@ -1248,6 +1248,23 @@ export const PAGES = [
     id: "make-ai-writing-sound-human",
     title: "How to Make AI Writing Sound More Human",
     path: "/ai-writing-tools/make-ai-writing-sound-human/",
+    type: "article",
+    phase: 3,
+    pillar: "ai-writing-tools",
+  },
+  // The inverse-direction companion to make-ai-writing-sound-human, approved
+  // 2026-12-08 on GSC evidence: variants of "make this sound professional",
+  // "make it sound better", "make it sound more professional" surfaced the
+  // site ~30 times across the preceding 90 days with no page targeting that
+  // intent. Scoped as a prompts-and-examples guide rather than a tool, so it
+  // ships as content during the stability freeze. Links back to the humanizer
+  // page (which handles the opposite problem) and to the AI Humanizer/Detector
+  // tools, which together cover the full "make writing read as I want it to"
+  // loop without a new interactive surface.
+  {
+    id: "make-writing-sound-professional",
+    title: "Make This Sound Professional: Prompts That Actually Work",
+    path: "/ai-writing-tools/make-writing-sound-professional/",
     type: "article",
     phase: 3,
     pillar: "ai-writing-tools",
