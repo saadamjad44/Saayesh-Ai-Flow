@@ -1087,6 +1087,38 @@ export const PAGE_SNIPPETS: Partial<Record<PageId, PageSnippet>> = {
     intent: "Informational",
     note: 'Rendered at 45 characters. Eight is the real count of task sections on the page. "Worth Handing Over" is doing the same filtering job as "for Work" on the prompt-examples page: this query returns a lot of enterprise and developer content, and the page is written for an owner deciding which of their own tasks to delegate. Each section states the supervision the task still needs, which is what separates it from the example lists that dominate this SERP.',
   },
+  /**
+   * Added 2026-12-10. Function-scoped sibling to best-ai-agents-for-small-business.
+   * The near-page-1 signal that justifies the page: "top ai marketing agents
+   * for small business growth" sits at position 6.4 with 5 impressions, which
+   * for a title Google has not yet seen a strong match for is a loud hint
+   * that a dedicated page lands on page 1. The 43-imp "top rated marketing
+   * ai agents for small businesses" variant at position 75 is the volume
+   * case alongside it.
+   *
+   * Scoped away from best-ai-agents-for-small-business: that page owns the
+   * role-agnostic framework (4 agent categories, 7 questions); this page
+   * applies the same no-ranking stance to marketing specifically (4 marketing
+   * job categories - content, outreach, social, analytics - with
+   * representative vendors in each). Supporting keywords are the marketing-
+   * specific variants only - no overlap with the generic best- page.
+   */
+  "ai-marketing-agents-for-small-business": {
+    title: "AI Marketing Agents for Small Business: What They Do (2026)",
+    brand: "omit",
+    description:
+      "The four marketing jobs an AI agent can genuinely help with, who publishes in each category, and when a Zapier automation is the smarter buy.",
+    primaryKeyword: "AI marketing agents for small business",
+    supportingKeywords: [
+      "marketing AI agents for small business",
+      "top rated marketing AI agents for small businesses",
+      "best AI agents for marketing",
+      "AI agents for marketing small business",
+      "AI content agent for small business",
+    ],
+    intent: "Commercial investigation",
+    note: "Deliberately no ranked table in the title or on the page - the SERP is dominated by vendor-written ranked lists and one more will not win. Differentiator is the 4-category functional map (content, outreach, social, analytics) plus the no-hands-on-testing stance stated up front. The 2026 suffix is held in the title because the agent category churns product names quarterly; a freshness signal in the snippet beats a generic headline. Description leads with \"four jobs\" rather than \"best tools\" to match the informational intent behind the position-6 query.",
+  },
   "claude-duet-vs-openai-dots-vs-meta-muse": {
     title: "Claude Duet vs OpenAI Dots vs Meta Muse",
     brand: "append",

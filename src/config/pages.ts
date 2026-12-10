@@ -93,7 +93,7 @@ export interface SitePage {
 export const PAGE_COUNTS: Readonly<Record<SitePhase, number>> = {
   1: 17,
   2: 24,
-  3: 48,
+  3: 49,
 };
 
 export const PAGES = [
@@ -584,6 +584,25 @@ export const PAGES = [
     id: "ai-agent-use-cases",
     title: "AI Agent Use Cases for Small Business",
     path: "/ai-agents/ai-agent-use-cases/",
+    type: "article",
+    phase: 3,
+    pillar: "ai-agents",
+  },
+  // The function-scoped sibling to best-ai-agents-for-small-business, approved
+  // 2026-12-10 on GSC evidence: the marketing-scoped end of the agents cluster
+  // is where the site's strongest near-page-1 signal sits - "top ai marketing
+  // agents for small business growth" at position 6.4, "top rated marketing
+  // ai agents for small businesses" at position 75 with 43 impressions - and
+  // the generic best- page is a weak match for those queries because its
+  // title and framework are role-agnostic. The new page owns the marketing
+  // function specifically, with the same no-ranking stance (research, not
+  // testing) and the same four-category structure applied to marketing jobs
+  // rather than to agent types. Links back to best-ai-agents so the two
+  // reinforce each other rather than compete.
+  {
+    id: "ai-marketing-agents-for-small-business",
+    title: "AI Marketing Agents for Small Business: What They Do",
+    path: "/ai-agents/ai-marketing-agents-for-small-business/",
     type: "article",
     phase: 3,
     pillar: "ai-agents",
