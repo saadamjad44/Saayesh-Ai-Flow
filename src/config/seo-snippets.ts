@@ -363,6 +363,34 @@ export const PAGE_SNIPPETS: Partial<Record<PageId, PageSnippet>> = {
     intent: "Commercial",
   },
   /**
+   * Added 2026-12-10. Three-way ladder companion, scoped away from the
+   * two-way page above: the 2-way owns "chatgpt business vs plus" and its
+   * mirror (12 imp, 11 imp, pos 43), which it ranks for; this page owns the
+   * Enterprise-involved variants - "chatgpt plus vs enterprise" (pos 29),
+   * "chatgpt plus vs chatgpt enterprise" (pos 50), "is chatgpt business
+   * better than plus" (pos 27) - where the existing page's title does not
+   * match the query. The two near-page-1 positions are the reason the new
+   * page exists: a dedicated 3-way title is a stronger match than the 2-way
+   * for those exact SERPs. Supporting keywords deliberately avoid the raw
+   * "chatgpt business vs plus" phrase so the two pages do not compete.
+   */
+  "chatgpt-plus-vs-business-vs-enterprise": {
+    title: "ChatGPT Plus vs Business vs Enterprise: Which Plan (2026)",
+    brand: "omit",
+    description:
+      "Where ChatGPT Business is already enough, when Enterprise earns its contract, and the Plus and Pro cases most comparisons get backwards.",
+    primaryKeyword: "ChatGPT Plus vs Business vs Enterprise",
+    supportingKeywords: [
+      "ChatGPT Plus vs Enterprise",
+      "ChatGPT Business vs Enterprise",
+      "ChatGPT Enterprise for small business",
+      "difference between ChatGPT plans",
+      "which ChatGPT plan should I buy",
+    ],
+    intent: "Commercial",
+    note: "Deliberately does NOT list \"ChatGPT Business vs Plus\" as a supporting keyword - that query is owned by the 2-way page above and is its highest-impression search variant. This page targets the Enterprise-involved end of the cluster, where the 2-way title is a weak SERP match and the queries sit at position 27-50. Title uses the full 3-way phrase as the primary match and adds (2026) for freshness; description leads with a decision angle rather than a feature dump, because a feature dump is the dominant pattern on this SERP and one more will not win.",
+  },
+  /**
    * Added 2026-10-27. The site's first disclosure-and-obligations page, and the
    * first to target a question phrased in the first person — so the title keeps
    * the question form rather than converting it to a noun phrase, because that

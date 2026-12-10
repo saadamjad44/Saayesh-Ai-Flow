@@ -93,7 +93,7 @@ export interface SitePage {
 export const PAGE_COUNTS: Readonly<Record<SitePhase, number>> = {
   1: 17,
   2: 24,
-  3: 47,
+  3: 48,
 };
 
 export const PAGES = [
@@ -845,6 +845,24 @@ export const PAGES = [
     id: "chatgpt-business-vs-plus",
     title: "ChatGPT Business vs Plus: Which Plan Do You Need?",
     path: "/ai-business-tools/chatgpt-business-vs-plus/",
+    type: "article",
+    phase: 3,
+    pillar: "ai-business-tools",
+  },
+  // Three-way ladder companion to chatgpt-business-vs-plus, approved
+  // 2026-12-10 on GSC evidence - "chatgpt plus vs enterprise" sits at
+  // position 29, "is chatgpt business better than plus" at 27, plus half a
+  // dozen weaker variants, none of which land on the existing 2-way page
+  // whose title and content stop at Plus-vs-Business. The new page owns the
+  // "when does Enterprise earn its contract" question, which is a different
+  // reader - growing team, procurement in play, specific external
+  // requirement on paper - from the solo-vs-small-team decision the 2-way
+  // page serves. The pages cross-link; the 2-way keeps ownership of the
+  // Plus-vs-Business variants, which it ranks for.
+  {
+    id: "chatgpt-plus-vs-business-vs-enterprise",
+    title: "ChatGPT Plus vs Business vs Enterprise: Which Plan Fits You?",
+    path: "/ai-business-tools/chatgpt-plus-vs-business-vs-enterprise/",
     type: "article",
     phase: 3,
     pillar: "ai-business-tools",
