@@ -32,6 +32,9 @@ for (const dir of DIRS) {
     ) {
       problems.push(`${path}: description is ${data.description.length} characters (50-160)`);
     }
+    if (typeof data.verdict === "string" && (data.verdict.length < 10 || data.verdict.length > 200)) {
+      problems.push(`${path}: verdict is ${data.verdict.length} characters (10-200)`);
+    }
     for (const item of data.faq ?? []) {
       if (typeof item?.question !== "string" || typeof item?.answer !== "string") {
         problems.push(`${path}: FAQ "${String(item?.question).slice(0, 60)}" did not parse as text`);
