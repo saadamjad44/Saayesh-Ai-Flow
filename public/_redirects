@@ -14,3 +14,9 @@
 # covers the same territory (who built the site, what it is for).
 /downloads/saayesh-ai-flow-presentation.pdf  /about/  301
 /downloads/*  /  301
+
+# Consolidated 2026-12-22: three December pages split one query set with an
+# older page that already ranked for it, so each was merged into that page.
+/ai-agents/ai-agents-for-small-business/                    /ai-agents/best-ai-agents-for-small-business/  301
+/ai-agents/ai-marketing-agents-for-small-business/          /ai-agents/best-ai-agents-for-small-business/  301
+/ai-business-tools/chatgpt-plus-vs-business-vs-enterprise/  /ai-business-tools/chatgpt-business-vs-plus/   301

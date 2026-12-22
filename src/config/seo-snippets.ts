@@ -351,44 +351,20 @@ export const PAGE_SNIPPETS: Partial<Record<PageId, PageSnippet>> = {
   "chatgpt-business-vs-plus": {
     brand: "omit",
     description:
-      "ChatGPT Business vs Plus for a small business: what each tier buys you, how the training default differs, and the one rule that settles which to pay for.",
+      "ChatGPT Business vs Plus vs Enterprise for a small business: what each tier buys, how the training default differs, and when Enterprise is worth it.",
     primaryKeyword: "ChatGPT Business vs Plus",
     supportingKeywords: [
       "ChatGPT Plus vs Business",
+      "ChatGPT Plus vs Business vs Enterprise",
+      "ChatGPT Plus vs Enterprise",
+      "ChatGPT Business vs Enterprise",
+      "is ChatGPT Enterprise worth it",
       "which ChatGPT plan for small business",
       "is ChatGPT Business worth it",
-      "ChatGPT Business plan features",
       "ChatGPT workspace vs personal account",
     ],
     intent: "Commercial",
-  },
-  /**
-   * Added 2026-12-10. Three-way ladder companion, scoped away from the
-   * two-way page above: the 2-way owns "chatgpt business vs plus" and its
-   * mirror (12 imp, 11 imp, pos 43), which it ranks for; this page owns the
-   * Enterprise-involved variants - "chatgpt plus vs enterprise" (pos 29),
-   * "chatgpt plus vs chatgpt enterprise" (pos 50), "is chatgpt business
-   * better than plus" (pos 27) - where the existing page's title does not
-   * match the query. The two near-page-1 positions are the reason the new
-   * page exists: a dedicated 3-way title is a stronger match than the 2-way
-   * for those exact SERPs. Supporting keywords deliberately avoid the raw
-   * "chatgpt business vs plus" phrase so the two pages do not compete.
-   */
-  "chatgpt-plus-vs-business-vs-enterprise": {
-    title: "ChatGPT Plus vs Business vs Enterprise: Which Plan (2026)",
-    brand: "omit",
-    description:
-      "Where ChatGPT Business is already enough, when Enterprise earns its contract, and the Plus and Pro cases most comparisons get backwards.",
-    primaryKeyword: "ChatGPT Plus vs Business vs Enterprise",
-    supportingKeywords: [
-      "ChatGPT Plus vs Enterprise",
-      "ChatGPT Business vs Enterprise",
-      "ChatGPT Enterprise for small business",
-      "difference between ChatGPT plans",
-      "which ChatGPT plan should I buy",
-    ],
-    intent: "Commercial",
-    note: "Deliberately does NOT list \"ChatGPT Business vs Plus\" as a supporting keyword - that query is owned by the 2-way page above and is its highest-impression search variant. This page targets the Enterprise-involved end of the cluster, where the 2-way title is a weak SERP match and the queries sit at position 27-50. Title uses the full 3-way phrase as the primary match and adds (2026) for freshness; description leads with a decision angle rather than a feature dump, because a feature dump is the dominant pattern on this SERP and one more will not win.",
+    note: "Consolidated 2026-12-22: the separate Plus-vs-Business-vs-Enterprise page was merged in as an Enterprise section and redirected here, so the Enterprise variants (positions 27-50 in GSC) now point at the URL that already ranks for the two-way query.",
   },
   /**
    * Added 2026-10-27. The site's first disclosure-and-obligations page, and the
@@ -1014,29 +990,25 @@ export const PAGE_SNIPPETS: Partial<Record<PageId, PageSnippet>> = {
     intent: "Informational",
     note: 'The hub <h1> stays "AI Agents" — 9 characters, and nothing a searcher can act on. The head term is extremely broad and much of it is developer intent (frameworks, SDKs, building one); "When to Use One" points the title at the operator rather than the builder, which is who the page is written for. "what are AI agents" is kept as a supporting keyword rather than given its own page on purpose: the hub answers it in its first section, and a separate definition page would compete with the hub for the same query.',
   },
-  "ai-agents-for-small-business": {
-    title: "AI Agents for Small Business: What They Do (2026 Guide)",
+  /**
+   * Consolidated 2026-12-22. GSC showed the head term "ai agents for small
+   * business" (423 imp), its singular/plural variants and the marketing
+   * variant all landing on this URL, so the separate informational and
+   * marketing pages were merged in and redirected here. The title now leads
+   * with the head term; "best" stays a supporting keyword.
+   */
+  "best-ai-agents-for-small-business": {
+    title: "AI Agents for Small Business: How to Choose the Best (2026)",
     brand: "omit",
     description:
-      "A plain take on what an AI agent is, the jobs small businesses are handing one in 2026, what it costs, and where the honest answer is still a person.",
+      "What AI agents do for a small business, the 4 categories, the 4 marketing jobs, the questions that separate a good fit from a costly mistake, and pricing traps.",
     primaryKeyword: "AI agents for small business",
     supportingKeywords: [
+      "best AI agents for small business",
       "AI agent for small business",
       "AI agents for small businesses",
-      "what are AI agents for small business",
-      "how do AI agents help small business",
-    ],
-    intent: "Info / Commercial",
-    note: 'Companion to best-ai-agents-for-small-business, scoped to the earlier informational slice of the head term. The best- page owns the commercial "which product to buy" intent and its snippet sells the framework-over-ranking stance; this page owns the "what is this and do I even need one" intent for searchers who are not yet shopping. Supporting keywords are the plural/singular and interrogative variants, which the best- page does not target. No pricing figures, no rankings, no product-category table in the snippet — those live on the best- page, and separating them lets Google pick the one that matches each query.',
-  },
-  "best-ai-agents-for-small-business": {
-    title: "Best AI Agents for Small Business in 2026: How to Choose",
-    brand: "omit",
-    description:
-      "The 4 AI agent categories, 7 questions that separate a good fit from a costly mistake, and the pricing traps to check before you sign up.",
-    primaryKeyword: "best AI agents for small business",
-    supportingKeywords: [
-      "AI agents for small business",
+      "AI marketing agents for small business",
+      "top rated marketing AI agents for small businesses",
       "AI agent tools for business",
       "AI agent pricing",
       "AI agents for customer support",
@@ -1059,7 +1031,7 @@ export const PAGE_SNIPPETS: Partial<Record<PageId, PageSnippet>> = {
      * pricing traps), which is specific enough to differentiate in a SERP
      * full of vendor-written descriptions that all say "ranked" or "compared".
      */
-    note: 'Rendered at 48 characters. "How to Choose" rather than a number, because the page is criteria and categories rather than a ranking — there is no hands-on testing behind this cluster, and a ranked table would imply there is. The pricing variant is worth keeping: agent products are priced per resolution or per run far more often than per seat, which the page explains and which is the detail that surprises buyers.',
+    note: '"How to Choose" rather than a number, because the page is criteria and categories rather than a ranking — there is no hands-on testing behind this cluster, and a ranked table would imply there is. The pricing variant is worth keeping: agent products are priced per resolution or per run far more often than per seat, which the page explains and which is the detail that surprises buyers.',
   },
   "ai-agents-vs-automation": {
     title: "AI Agents vs Automation: The Real Difference",
@@ -1086,38 +1058,6 @@ export const PAGE_SNIPPETS: Partial<Record<PageId, PageSnippet>> = {
     ],
     intent: "Informational",
     note: 'Rendered at 45 characters. Eight is the real count of task sections on the page. "Worth Handing Over" is doing the same filtering job as "for Work" on the prompt-examples page: this query returns a lot of enterprise and developer content, and the page is written for an owner deciding which of their own tasks to delegate. Each section states the supervision the task still needs, which is what separates it from the example lists that dominate this SERP.',
-  },
-  /**
-   * Added 2026-12-10. Function-scoped sibling to best-ai-agents-for-small-business.
-   * The near-page-1 signal that justifies the page: "top ai marketing agents
-   * for small business growth" sits at position 6.4 with 5 impressions, which
-   * for a title Google has not yet seen a strong match for is a loud hint
-   * that a dedicated page lands on page 1. The 43-imp "top rated marketing
-   * ai agents for small businesses" variant at position 75 is the volume
-   * case alongside it.
-   *
-   * Scoped away from best-ai-agents-for-small-business: that page owns the
-   * role-agnostic framework (4 agent categories, 7 questions); this page
-   * applies the same no-ranking stance to marketing specifically (4 marketing
-   * job categories - content, outreach, social, analytics - with
-   * representative vendors in each). Supporting keywords are the marketing-
-   * specific variants only - no overlap with the generic best- page.
-   */
-  "ai-marketing-agents-for-small-business": {
-    title: "AI Marketing Agents for Small Business: What They Do (2026)",
-    brand: "omit",
-    description:
-      "The four marketing jobs an AI agent can genuinely help with, who publishes in each category, and when a Zapier automation is the smarter buy.",
-    primaryKeyword: "AI marketing agents for small business",
-    supportingKeywords: [
-      "marketing AI agents for small business",
-      "top rated marketing AI agents for small businesses",
-      "best AI agents for marketing",
-      "AI agents for marketing small business",
-      "AI content agent for small business",
-    ],
-    intent: "Commercial investigation",
-    note: "Deliberately no ranked table in the title or on the page - the SERP is dominated by vendor-written ranked lists and one more will not win. Differentiator is the 4-category functional map (content, outreach, social, analytics) plus the no-hands-on-testing stance stated up front. The 2026 suffix is held in the title because the agent category churns product names quarterly; a freshness signal in the snippet beats a generic headline. Description leads with \"four jobs\" rather than \"best tools\" to match the informational intent behind the position-6 query.",
   },
   "claude-duet-vs-openai-dots-vs-meta-muse": {
     title: "Claude Duet vs OpenAI Dots vs Meta Muse",

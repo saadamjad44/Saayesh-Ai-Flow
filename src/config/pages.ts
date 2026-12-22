@@ -93,7 +93,7 @@ export interface SitePage {
 export const PAGE_COUNTS: Readonly<Record<SitePhase, number>> = {
   1: 17,
   2: 24,
-  3: 49,
+  3: 46,
 };
 
 export const PAGES = [
@@ -539,30 +539,18 @@ export const PAGES = [
     type: "pillar",
     phase: 3,
   },
-  // The informational entry point to the cluster, approved 2026-12-07 on GSC
-  // evidence - the exact phrase "ai agents for small business" surfaced the
-  // site 423 times in the preceding 90 days at position 70, and the existing
-  // best-ai-agents page captures the commercial variant but is the wrong fit
-  // for the earlier, decide-whether-this-is-right-at-all intent behind the
-  // head term. Scoped deliberately away from the best- page: no ranking, no
-  // shortlisting framework, no pricing deep-dive, no product names beyond
-  // naming existing categories. The two pages link to each other and to the
-  // hub so Google can pick the one that matches each query's intent.
-  {
-    id: "ai-agents-for-small-business",
-    title: "AI Agents for Small Business: What They Do, Where They Fit",
-    path: "/ai-agents/ai-agents-for-small-business/",
-    type: "article",
-    phase: 3,
-    pillar: "ai-agents",
-  },
   // The commercial end of the cluster: a reader who has accepted the idea and
   // now has to choose. Written as selection criteria plus categories rather
   // than a ranked table, because every ranked list on this query today is
   // published by a vendor that sells one of the entries.
+  //
+  // Consolidated 2026-12-22: ai-agents-for-small-business and
+  // ai-marketing-agents-for-small-business were merged in and 301-redirected
+  // here. GSC showed every head-term and marketing variant already landing on
+  // this URL, so the separate pages only split one query set across three.
   {
     id: "best-ai-agents-for-small-business",
-    title: "Best AI Agents for Small Business in 2026",
+    title: "AI Agents for Small Business: How to Choose the Best One",
     path: "/ai-agents/best-ai-agents-for-small-business/",
     type: "article",
     phase: 3,
@@ -584,25 +572,6 @@ export const PAGES = [
     id: "ai-agent-use-cases",
     title: "AI Agent Use Cases for Small Business",
     path: "/ai-agents/ai-agent-use-cases/",
-    type: "article",
-    phase: 3,
-    pillar: "ai-agents",
-  },
-  // The function-scoped sibling to best-ai-agents-for-small-business, approved
-  // 2026-12-10 on GSC evidence: the marketing-scoped end of the agents cluster
-  // is where the site's strongest near-page-1 signal sits - "top ai marketing
-  // agents for small business growth" at position 6.4, "top rated marketing
-  // ai agents for small businesses" at position 75 with 43 impressions - and
-  // the generic best- page is a weak match for those queries because its
-  // title and framework are role-agnostic. The new page owns the marketing
-  // function specifically, with the same no-ranking stance (research, not
-  // testing) and the same four-category structure applied to marketing jobs
-  // rather than to agent types. Links back to best-ai-agents so the two
-  // reinforce each other rather than compete.
-  {
-    id: "ai-marketing-agents-for-small-business",
-    title: "AI Marketing Agents for Small Business: What They Do",
-    path: "/ai-agents/ai-marketing-agents-for-small-business/",
     type: "article",
     phase: 3,
     pillar: "ai-agents",
@@ -860,28 +829,13 @@ export const PAGES = [
    * the one rule that decides it. The page says that it is doing this and
    * sends the reader to the pricing page for today's numbers.
    */
+  // Consolidated 2026-12-22: the separate chatgpt-plus-vs-business-vs-enterprise
+  // page was merged in as an Enterprise section and 301-redirected here, so
+  // one URL with ranking history owns every variant of the plan question.
   {
     id: "chatgpt-business-vs-plus",
-    title: "ChatGPT Business vs Plus: Which Plan Do You Need?",
+    title: "ChatGPT Business vs Plus vs Enterprise: Which Plan?",
     path: "/ai-business-tools/chatgpt-business-vs-plus/",
-    type: "article",
-    phase: 3,
-    pillar: "ai-business-tools",
-  },
-  // Three-way ladder companion to chatgpt-business-vs-plus, approved
-  // 2026-12-10 on GSC evidence - "chatgpt plus vs enterprise" sits at
-  // position 29, "is chatgpt business better than plus" at 27, plus half a
-  // dozen weaker variants, none of which land on the existing 2-way page
-  // whose title and content stop at Plus-vs-Business. The new page owns the
-  // "when does Enterprise earn its contract" question, which is a different
-  // reader - growing team, procurement in play, specific external
-  // requirement on paper - from the solo-vs-small-team decision the 2-way
-  // page serves. The pages cross-link; the 2-way keeps ownership of the
-  // Plus-vs-Business variants, which it ranks for.
-  {
-    id: "chatgpt-plus-vs-business-vs-enterprise",
-    title: "ChatGPT Plus vs Business vs Enterprise: Which Plan Fits You?",
-    path: "/ai-business-tools/chatgpt-plus-vs-business-vs-enterprise/",
     type: "article",
     phase: 3,
     pillar: "ai-business-tools",

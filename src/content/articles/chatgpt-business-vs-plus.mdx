@@ -1,14 +1,18 @@
 ---
 pageId: chatgpt-business-vs-plus
-title: "ChatGPT Business vs Plus: Which Plan Do You Need?"
-heading: "ChatGPT Business vs Plus: Which Plan Does Your Business Actually Need?"
-description: "ChatGPT Business vs Plus for a small business: what each tier buys you, how the training default differs, and the one rule that settles which to pay for."
+title: "ChatGPT Business vs Plus vs Enterprise: Which Plan?"
+heading: "ChatGPT Business vs Plus vs Enterprise: Which Plan Does Your Business Need?"
+description: "ChatGPT Business vs Plus vs Enterprise for a small business: what each tier buys, how the training default differs, and when Enterprise is worth it."
 publishedDate: 2026-10-27
-updatedDate: 2026-12-10
+updatedDate: 2026-12-22
 testingStatus: research-based
 hasAffiliateLinks: false
 verdict: "Solo operator? Plus with training off covers you. Multiple people or client data obligations? That's when Business earns its per-seat price."
 faq:
+  - question: Is ChatGPT Enterprise worth it for a small business?
+    answer: For most small businesses, no. Enterprise is sold per seat on a negotiated, usually annual contract with a seat minimum well above Business, and its headline features - single sign-on, longer configurable retention, higher usage ceilings, a named account team - matter at mid-market scale rather than for a 15-person firm. It earns its price when a specific requirement is on paper, such as a customer security review asking for SSO or audit documents, or usage that already saturates Business. If you cannot name one, Business is the same assistant for far less.
+  - question: What does ChatGPT Enterprise add over Business?
+    answer: Mostly identity, paperwork and scale rather than a better assistant. Enterprise typically adds SAML single sign-on, a deeper admin console and audit logs, longer and more configurable data retention, priority support, and higher usage and context ceilings. Business already gives you company-owned accounts, admin control over who is in the workspace, and no training on your content by default. If your IT or procurement team cannot point to an Enterprise-only feature you need, Business covers you.
   - question: What is the difference between ChatGPT Plus and ChatGPT Business?
     answer: Plus is a personal subscription on a personal account. Business is a company workspace sold per seat, with company-owned accounts, an admin who controls membership, and OpenAI not training on workspace content by default. The capability of the assistant is broadly the same on both — what changes is who owns the account, who can administer it, and what the defaults are. Business is the tier OpenAI previously called Team.
   - question: Do I need ChatGPT Business if I am a one person business?
@@ -169,6 +173,18 @@ Move when any single one of these is true — they do not need to stack:
 - **You need the work to survive the person.** Shared projects, company-owned accounts, one bill.
 - **You have lost track of who is paying for what.** Several personal subscriptions reimbursed through expenses is a workspace with none of the benefits.
 
+## When Business stops being enough: Enterprise
+
+Enterprise is the rung above Business, and the useful way to think about it is "what Business cannot give me on paper". The assistant is the same; what changes is identity, documentation and scale. Three kinds of requirement push a team past Business, and they usually arrive from outside — a customer's security questionnaire, an insurer, an IT lead — rather than from how the team uses ChatGPT.
+
+- **Single sign-on.** If logins to every work tool run through Okta, Microsoft Entra or Google Workspace SSO, Business's invite flow is a gap in that picture. Enterprise adds SAML SSO so joiners and leavers are handled in one place. Common at 50 people with an IT function; overkill for a 10-person firm where the owner runs the laptops.
+- **Compliance paperwork.** SOC 2 reports, data processing agreements, named retention controls. Business already behaves well by default; Enterprise is where that behaviour is documented in a contract you can hand an auditor. A customer questionnaire that asks for documents by name is asking for Enterprise.
+- **Scale.** Long research sessions with large context, dozens of people working heavily at once, or the tool sitting inside a process your team depends on hourly. Enterprise typically has higher ceilings, and this is the most honest reason to move because it is measurable.
+
+The billing shape is the other half of the decision. Enterprise is per seat on a negotiated contract, annual in practice, with a seat minimum well above Business and confidential pricing. For planning, assume several times the Business per-seat price, multiply by your team, and ask whether the named requirement clears that number. For a services firm under about 30 people with no regulated customers, it almost never does — stay on Business and start the Enterprise conversation in the quarter a customer's security review actually asks for it, since the contract takes weeks to negotiate.
+
+Be sceptical of three lines in the sales pitch: that Enterprise is "more secure" (ask which named risk Business leaves open), that it gives you "a better model" (the models are the same; some features simply arrive there first), and that "most companies your size" are on it.
+
 ## What Business does not fix
 
 Worth saying plainly, because the upgrade gets sold as a compliance solution and it is not one.
@@ -181,7 +197,6 @@ It does not make the output correct either. Everything on this site about checki
 
 ## Where to go next
 
-- **The next question up the ladder.** [ChatGPT Plus vs Business vs Enterprise](/ai-business-tools/chatgpt-plus-vs-business-vs-enterprise/) covers when Business is enough and when Enterprise earns its contract - the decision this page leaves on the table for growing teams.
 - **What happens to the data either way.** [Is ChatGPT safe for business data?](/ai-business-tools/is-chatgpt-safe-for-business-data/) covers training, retention, deleted chats and the four things to keep out on every tier.
 - **Choosing between assistants, not tiers.** [Claude vs ChatGPT for small business](/ai-business-tools/claude-vs-chatgpt-for-small-business/) compares the two across documents, support, spreadsheets, integrations and team plans.
 - **Migrating a custom GPT.** [Custom GPTs are retiring](/ai-business-tools/custom-gpts-retiring/) covers the December deadline and where your GPT should actually go.
