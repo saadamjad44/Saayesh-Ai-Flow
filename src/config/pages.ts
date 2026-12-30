@@ -93,7 +93,7 @@ export interface SitePage {
 export const PAGE_COUNTS: Readonly<Record<SitePhase, number>> = {
   1: 17,
   2: 24,
-  3: 46,
+  3: 47,
 };
 
 export const PAGES = [
@@ -836,6 +836,19 @@ export const PAGES = [
     id: "chatgpt-business-vs-plus",
     title: "ChatGPT Business vs Plus vs Enterprise: Which Plan?",
     path: "/ai-business-tools/chatgpt-business-vs-plus/",
+    type: "article",
+    phase: 3,
+    pillar: "ai-business-tools",
+  },
+  // Approved 2026-12-30. Pakistan is the one market where the site ranks
+  // (GSC: position ~7, 19% CTR, most of all clicks), and no page covered the
+  // local price and payment question. The ranking pages for it are mostly
+  // resellers of shared accounts, which is the gap: official prices, fees,
+  // tax and payment routes, with no reseller links.
+  {
+    id: "chatgpt-plus-price-in-pakistan",
+    title: "ChatGPT Plus Price in Pakistan: Real Cost and How to Pay",
+    path: "/ai-business-tools/chatgpt-plus-price-in-pakistan/",
     type: "article",
     phase: 3,
     pillar: "ai-business-tools",

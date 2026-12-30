@@ -367,6 +367,27 @@ export const PAGE_SNIPPETS: Partial<Record<PageId, PageSnippet>> = {
     note: "Consolidated 2026-12-22: the separate Plus-vs-Business-vs-Enterprise page was merged in as an Enterprise section and redirected here, so the Enterprise variants (positions 27-50 in GSC) now point at the URL that already ranks for the two-way query.",
   },
   /**
+   * Added 2026-12-30. Local-intent page for the site's only strong market. The
+   * description leads with both rupee prices because the App Store gap is the
+   * fact no reseller-run competitor states, and it is what earns the click.
+   */
+  "chatgpt-plus-price-in-pakistan": {
+    title: "ChatGPT Plus Price in Pakistan (2026): PKR Cost and How to Pay",
+    brand: "omit",
+    description:
+      "ChatGPT Plus is Rs 5,700/month on the website and Rs 4,900 on the App Store in Pakistan. Bank fees, 236Y tax, which cards work, and why to avoid resellers.",
+    primaryKeyword: "ChatGPT Plus price in Pakistan",
+    supportingKeywords: [
+      "ChatGPT price in Pakistan",
+      "ChatGPT Plus price in PKR",
+      "how to pay for ChatGPT Plus in Pakistan",
+      "buy ChatGPT Plus in Pakistan",
+      "ChatGPT Go price in Pakistan",
+      "ChatGPT subscription Pakistan debit card",
+    ],
+    intent: "Transactional",
+  },
+  /**
    * Added 2026-10-27. The site's first disclosure-and-obligations page, and the
    * first to target a question phrased in the first person — so the title keeps
    * the question form rather than converting it to a noun phrase, because that
